@@ -64,17 +64,34 @@
 .cc-text { display: grid; gap: 2px; }
 
 /* ───── 전체 디자인을 카드(B)와 맞춘 통일판 ───── */
-body { background: var(--color-background-muted); }
-.bar { position: sticky; top: 0; z-index: 10; background: var(--color-background-card); border-bottom: 1px solid var(--color-border); padding: 12px 24px; }
-.bar nav a { padding: 6px 12px; border-radius: 999px; }
-.bar nav a:hover { background: var(--color-background-muted); text-decoration: none; }
-.mark { background: var(--color-background-inverted); color: var(--color-background-card); border-radius: 50%; }
-.wrap { gap: 28px; padding-top: 36px; }
-.intro { align-items: flex-end; }
-.intro-text { display: grid; gap: 4px; }
-.cards-b { gap: 16px; }
+.ui-b { background: var(--color-background-muted); min-height: 100vh; }
+.ui-b .bar { position: sticky; top: 0; z-index: 10; background: var(--color-background-card); border-bottom: 1px solid var(--color-border); padding: 12px 24px; }
+.ui-b .bar nav a { padding: 6px 12px; border-radius: 999px; }
+.ui-b .bar nav a:hover { background: var(--color-background-muted); text-decoration: none; }
+.ui-b .mark { background: var(--color-background-inverted); color: var(--color-background-card); border-radius: 50%; }
+.ui-b .wrap { gap: 28px; padding-top: 36px; }
+.ui-b .intro { align-items: flex-end; }
+.ui-b .intro-text { display: grid; gap: 4px; }
+.ui-b .cards-b { gap: 16px; }
 /* 경락가 구역: 카드와 같은 흰 바탕·그림자·둥근 모서리. 바깥 테두리는 카드가 맡는다 */
-.market { border: 0; padding: 0; border-radius: 0; gap: 18px; }
-.h7d-chart-box { background: var(--color-background-muted); border-radius: var(--radius-container); padding: 16px; }
-.h7d-mini { background: var(--color-background-card); }
-.h7d-chart .grid { stroke: var(--color-border); }
+.ui-b .market { border: 0; padding: 0; border-radius: 0; gap: 18px; }
+.ui-b .h7d-chart-box { background: var(--color-background-muted); border-radius: var(--radius-container); padding: 16px; }
+.ui-b .h7d-mini { background: var(--color-background-card); }
+.ui-b .h7d-chart .grid { stroke: var(--color-border); }
+
+/* ───── 전체 디자인을 카드(A: 색 면 카드)와 맞춘 통일판 ───── */
+.ui-a { min-height: 100vh; background: var(--color-background-card); }
+.ui-a .bar { background: var(--color-background-card); border-bottom: 1px solid var(--color-border); padding: 14px 24px; }
+.ui-a .mark { background: #2A78D6; color: #fff; border-radius: 12px; width: 32px; height: 32px; }
+.ui-a .bar nav a { padding: 6px 10px; border-radius: 10px; }
+.ui-a .bar nav a:hover { background: var(--color-background-muted); text-decoration: none; }
+.ui-a .wrap { gap: 28px; padding-top: 36px; }
+.ui-a .intro { align-items: flex-end; }
+.ui-a .intro-text { display: grid; gap: 4px; }
+.ui-a .cards-a { gap: 14px; }
+/* 경락가 구역: 색 면 카드와 같은 계열의 옅은 면 + 같은 둥근 모서리, 그림자 없음 */
+.ui-a .market-card { background: var(--color-background-muted); border-radius: var(--radius-container); padding: 24px; }
+.ui-a .market { border: 0; padding: 0; border-radius: 0; gap: 18px; }
+.ui-a .h7d-chart-box { background: var(--color-background-card); border-radius: var(--radius-container); padding: 16px; }
+.ui-a .h7d-mini { background: var(--color-background-muted); border-color: transparent; }
+.ui-a .table-wrap { background: var(--color-background-card); border-radius: var(--radius-container); padding: 8px 12px; }

@@ -53,7 +53,7 @@ function AppCard({ app }) {
 
 export function Portal() {
   return (
-    <>
+    <div className={`ui-${STYLE}`}>
       <header className="bar">
         <span className="brand"><span className="mark" aria-hidden="true">한</span>한우 업무 포털</span>
         <nav aria-label="시스템 바로가기">
@@ -73,6 +73,6 @@ export function Portal() {
         </nav>
         <Market7d />
       </main>
-    </>
+    </div>
   );
 }

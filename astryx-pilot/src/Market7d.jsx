@@ -8,6 +8,7 @@ import { Table } from '@astryxdesign/core/Table';
 import { Text } from '@astryxdesign/core/Text';
 import { pickDates, cell, indexFetches, trend, trendRows, dateLabel, FEW_HEAD, fmt } from './legacy7d.js';
 
+const STYLE = import.meta.env.VITE_CARD || 'a';
 const DATA_URL = import.meta.env.VITE_DATA_URL || '../../data/hanwoo_7d.json';
 
 /* 시작 → 현재: 줄마다 속 빈 동그라미(시작) → 꽉 찬 동그라미(최근) + 변동률 */
@@ -141,8 +142,8 @@ export function Market7d() {
   const gen = data ? String(data.generatedAt || '').replace('T', ' ').slice(0, 16) : '';
 
   return (
-    <Card elevation="med" padding={5}>
-    <section className="market" aria-labelledby="h7d-title">
+    <Card elevation={STYLE === 'a' ? 'none' : 'med'} padding={STYLE === 'a' ? 0 : 5} xstyle={undefined}>
+    <section className="market market-card" aria-labelledby="h7d-title">
       <div className="market-header">
         <Heading level={2} size="lg" id="h7d-title">한우 등급별 경락가</Heading>
         <Text size="xsm" color="secondary">축산물품질평가원 제공</Text>
