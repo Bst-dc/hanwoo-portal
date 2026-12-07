@@ -11,10 +11,10 @@
 .cards { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 @media (min-width: 1100px) { .cards { grid-template-columns: repeat(5, 1fr); } }
-.app-link { display: block; text-decoration: none; color: inherit; border-top: 4px solid var(--app); border-radius: 8px; }
+
 .app-link:focus-visible { outline: 2px solid var(--app); outline-offset: 3px; }
 .app-link:hover .go { text-decoration: underline; text-underline-offset: 3px; }
-.app-link > * { height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+
 .card-head { display: flex; align-items: flex-start; gap: 10px; }
 .card-mark { background: var(--app); color: var(--app-on); }
 .foot { display: flex; justify-content: flex-end; font-size: 14px; }
@@ -48,3 +48,17 @@
 .h7d-mini .mt b { font-size: 18px; font-variant-numeric: tabular-nums; }
 .h7d-mini svg { display: block; width: 100%; height: auto; }
 .h7d-mini .ax { fill: #6b7370; font-size: 11px; }
+
+/* 카드 모양 a: 색 면 카드 */
+.ca { display: grid; gap: 10px; min-height: 168px; grid-template-rows: auto auto 1fr auto; }
+.ca-mark { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--app); color: var(--app-on); font-size: 18px; font-weight: 600; }
+.ca .go { justify-self: end; }
+/* 카드 모양 b: 흰 카드 + 큰 원형 표시 */
+.cb { display: grid; gap: 10px; justify-items: start; min-height: 190px; grid-template-rows: auto auto 1fr auto; }
+.cb-mark { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--app); color: var(--app-on); font-size: 22px; font-weight: 600; box-shadow: 0 0 0 6px color-mix(in srgb, var(--app) 18%, transparent); margin-bottom: 4px; }
+.cb-go { justify-self: end; align-self: end; color: var(--app-text); font-weight: 600; font-size: 14px; }
+/* 카드 모양 c: 가로 목록 행 (한 줄에 하나) */
+.cards-c { grid-template-columns: 1fr !important; gap: 8px; }
+.cc { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+.cc-mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; background: var(--app); color: var(--app-on); font-weight: 600; }
+.cc-text { display: grid; gap: 2px; }
