@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Banner } from '@astryxdesign/core/Banner';
+import { Card } from '@astryxdesign/core/Card';
 import { Button } from '@astryxdesign/core/Button';
 import { Heading } from '@astryxdesign/core/Heading';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
@@ -140,6 +141,7 @@ export function Market7d() {
   const gen = data ? String(data.generatedAt || '').replace('T', ' ').slice(0, 16) : '';
 
   return (
+    <Card elevation="med" padding={5}>
     <section className="market" aria-labelledby="h7d-title">
       <div className="market-header">
         <Heading level={2} size="lg" id="h7d-title">한우 등급별 경락가</Heading>
@@ -188,5 +190,6 @@ export function Market7d() {
         </>
       )}
     </section>
+    </Card>
   );
 }

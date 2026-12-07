@@ -62,7 +62,10 @@ export function Portal() {
       </header>
       <main className="wrap">
         <div className="intro">
-          <Heading level={1} size="3xl">성태 업무 자동화 시스템</Heading>
+          <div className="intro-text">
+            <Text size="xsm" color="secondary" weight="semibold">한우 업무 포털</Text>
+            <Heading level={1} size="3xl">성태 업무 자동화 시스템</Heading>
+          </div>
           <Text color="secondary">{today}</Text>
         </div>
         <nav className={`cards cards-${STYLE}`} aria-label="시스템 선택">

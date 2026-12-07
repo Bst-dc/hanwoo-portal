@@ -1,5 +1,5 @@
 /* 시험판 배치만 담당. 색·글꼴·카드 모양은 Astryx 테마가 맡는다. */
-.bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 24px; border-bottom: 1px solid var(--astryx-border-primary, #e5e5e5); }
+.bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 24px; border-bottom: 1px solid var(--color-border); }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .mark, .card-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0; font-size: 14px; }
 .mark { background: #1F3D2B; color: #fff; }
@@ -21,7 +21,7 @@
 .go { color: var(--app-text); font-weight: 600; white-space: nowrap; }
 
 /* 경락가 표 */
-.market { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--astryx-border-primary, #e5e5e5); border-radius: 8px; }
+.market { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--color-border); border-radius: 8px; }
 .market-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
 .h7d-controls { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 .table-wrap { overflow-x: auto; }
@@ -34,7 +34,7 @@
 .trend { display: grid; gap: 12px; }
 .h7d-chart-box { display: grid; gap: 12px; overflow-x: auto; }
 .h7d-chart { display: block; width: 100%; min-width: 600px; height: auto; }
-.h7d-chart .grid { stroke: #e5e5e5; stroke-width: 1; }
+.h7d-chart .grid { stroke: var(--color-border); stroke-width: 1; }
 .h7d-chart .ax { fill: #6b7370; font-size: 12px; font-variant-numeric: tabular-nums; }
 .h7d-chart .rowlab { font-size: 13px; font-weight: 600; }
 .h7d-chart .val { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -43,7 +43,7 @@
 .h7d-chart .pct.down, .chg.down { fill: #1F5FAE; color: #1F5FAE; }
 .h7d-minis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 @media (max-width: 639px) { .h7d-minis { grid-template-columns: 1fr; } }
-.h7d-mini { border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 12px; }
+.h7d-mini { border: 1px solid var(--color-border); border-radius: 8px; padding: 10px 12px; }
 .h7d-mini .mt { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
 .h7d-mini .mt b { font-size: 18px; font-variant-numeric: tabular-nums; }
 .h7d-mini svg { display: block; width: 100%; height: auto; }
@@ -62,3 +62,19 @@
 .cc { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
 .cc-mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; background: var(--app); color: var(--app-on); font-weight: 600; }
 .cc-text { display: grid; gap: 2px; }
+
+/* ───── 전체 디자인을 카드(B)와 맞춘 통일판 ───── */
+body { background: var(--color-background-muted); }
+.bar { position: sticky; top: 0; z-index: 10; background: var(--color-background-card); border-bottom: 1px solid var(--color-border); padding: 12px 24px; }
+.bar nav a { padding: 6px 12px; border-radius: 999px; }
+.bar nav a:hover { background: var(--color-background-muted); text-decoration: none; }
+.mark { background: var(--color-background-inverted); color: var(--color-background-card); border-radius: 50%; }
+.wrap { gap: 28px; padding-top: 36px; }
+.intro { align-items: flex-end; }
+.intro-text { display: grid; gap: 4px; }
+.cards-b { gap: 16px; }
+/* 경락가 구역: 카드와 같은 흰 바탕·그림자·둥근 모서리. 바깥 테두리는 카드가 맡는다 */
+.market { border: 0; padding: 0; border-radius: 0; gap: 18px; }
+.h7d-chart-box { background: var(--color-background-muted); border-radius: var(--radius-container); padding: 16px; }
+.h7d-mini { background: var(--color-background-card); }
+.h7d-chart .grid { stroke: var(--color-border); }
