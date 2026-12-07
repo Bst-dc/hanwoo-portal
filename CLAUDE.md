@@ -20,3 +20,10 @@
 **수정 요청 받는 법:** 사용자가 화면에서 요소를 클릭·드래그로 고르고 "요청문 복사"를 눌러 붙여 넣는다. 요청문의 `선택자`·`HTML` 로 해당 요소를 찾아 고친다. 선택자가 여러 곳에 맞으면 추측하지 말고 되묻는다.
 
 **주의:** 이 도구는 개발 확인용이다. `main` 푸시는 사용자 확인 후에만 한다.
+
+## 화면 구조 (12-07 Astryx 로 교체)
+
+- 운영 화면은 `astryx-pilot/` 의 React + Astryx 소스를 빌드한 결과다. 루트 `index.html` 과 `assets/` 는 **빌드 결과물**이므로 직접 고치지 않는다.
+- 고칠 곳: `astryx-pilot/src/` (Portal.jsx 화면 · Market7d.jsx 경락가 표 · portal.css · apps.js 시스템 목록). 계산(날짜·셀 판정·추이)은 `js/hanwoo-7d.js` 를 그대로 가져다 쓴다(기존 테스트 `scripts/test_hanwoo_7d.js` 가 보증).
+- 다시 빌드(Node 는 분석앱 가상환경의 nodejs_wheel, npm 은 `node …/nodejs_wheel/lib/node_modules/npm/bin/npm-cli.js`): `cd astryx-pilot && VITE_THEME=neutral VITE_CARD=a VITE_DATA_URL=data/hanwoo_7d.json node node_modules/vite/bin/vite.js build --outDir dist-prod --emptyOutDir` 후 `dist-prod/index.html` 과 `dist-prod/assets/` 를 루트로 복사한다. `node_modules` 는 없으면 `npm install`.
+- 옛 화면은 `index-legacy.html` 에 남겨 두었다(되돌릴 때 `index.html` 로 복사).
