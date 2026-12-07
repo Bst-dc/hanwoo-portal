@@ -3,6 +3,7 @@ import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { APPS } from './apps.js';
+import { Market7d } from './Market7d.jsx';
 
 const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
 
@@ -40,9 +41,7 @@ export function Portal() {
         <nav className="cards" aria-label="시스템 선택">
           {APPS.map((a) => <AppCard key={a.key} app={a} />)}
         </nav>
-        <Text as="p" color="secondary" size="xsm">
-          시험판입니다. 한우 등급별 경락가 표는 다음 단계에서 옮깁니다. 지금 운영 중인 포털은 그대로입니다.
-        </Text>
+        <Market7d />
       </main>
     </>
   );

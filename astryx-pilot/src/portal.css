@@ -19,3 +19,32 @@
 .card-mark { background: var(--app); color: var(--app-on); }
 .foot { display: flex; justify-content: flex-end; font-size: 14px; }
 .go { color: var(--app-text); font-weight: 600; white-space: nowrap; }
+
+/* 경락가 표 */
+.market { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--astryx-border-primary, #e5e5e5); border-radius: 8px; }
+.market-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.h7d-controls { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.table-wrap { overflow-x: auto; }
+.h7d-cell { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.h7d-cell .cnt { font-size: 12px; opacity: 0.6; margin-left: 4px; }
+.h7d-cell.c-closed, .h7d-cell.c-none, .h7d-cell.c-missing, .h7d-cell.few { opacity: 0.55; }
+.h7d-cell.c-error { color: #B4321F; font-weight: 600; }
+.h7d-meta { margin: 0; font-size: 12px; line-height: 1.7; opacity: 0.7; }
+.h7d-msg { margin: 0; padding: 32px 0; text-align: center; opacity: 0.7; }
+.trend { display: grid; gap: 12px; }
+.h7d-chart-box { display: grid; gap: 12px; overflow-x: auto; }
+.h7d-chart { display: block; width: 100%; min-width: 600px; height: auto; }
+.h7d-chart .grid { stroke: #e5e5e5; stroke-width: 1; }
+.h7d-chart .ax { fill: #6b7370; font-size: 12px; font-variant-numeric: tabular-nums; }
+.h7d-chart .rowlab { font-size: 13px; font-weight: 600; }
+.h7d-chart .val { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.h7d-chart .pct { font-size: 14px; font-weight: 700; }
+.h7d-chart .pct.up, .chg.up { fill: #C8372D; color: #C8372D; }   /* 오름=빨강 · 내림=파랑 (한국 시세 표기 관례) */
+.h7d-chart .pct.down, .chg.down { fill: #1F5FAE; color: #1F5FAE; }
+.h7d-minis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 639px) { .h7d-minis { grid-template-columns: 1fr; } }
+.h7d-mini { border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 12px; }
+.h7d-mini .mt { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+.h7d-mini .mt b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.h7d-mini svg { display: block; width: 100%; height: auto; }
+.h7d-mini .ax { fill: #6b7370; font-size: 11px; }
