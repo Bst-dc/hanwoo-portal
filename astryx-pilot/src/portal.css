@@ -95,3 +95,7 @@
 .ui-a .h7d-chart-box { background: var(--color-background-card); border-radius: var(--radius-container); padding: 16px; }
 .ui-a .h7d-mini { background: var(--color-background-muted); border-color: transparent; }
 .ui-a .table-wrap { background: var(--color-background-card); border-radius: var(--radius-container); padding: 8px 12px; }
+
+/* 한글은 글자 중간이 아니라 띄어쓰기에서만 줄바꿈 (예: "이상 농가 분석"이 갈라지지 않게) */
+.ca, .cb, .cc, .bar nav { word-break: keep-all; }
+.ca h2, .cb h2, .cc h2 { text-wrap: balance; }
