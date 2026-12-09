@@ -37,6 +37,9 @@ jobs:
       - name: 시세 수집
         env:
           EKAPE_KEY: ${{ secrets.EKAPE_KEY }}
+          # 축평원이 GitHub IP 요청을 막아(2026-12) Cloudflare Worker 중계로 돌린다. 비밀이 없으면 예전처럼 직접 부른다.
+          EKAPE_RELAY_URL: ${{ secrets.EKAPE_RELAY_URL }}
+          EKAPE_RELAY_SECRET: ${{ secrets.EKAPE_RELAY_SECRET }}
         run: python scripts/fetch_prices.py
 
       - name: 변경 시 커밋

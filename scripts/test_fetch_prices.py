@@ -261,6 +261,63 @@ def test_main_writes_valid_json():
         assert data["dummy"] is True
 
 
+def _with_relay(urlopen, relay=True):
+    """EKAPE_RELAY_URL·SECRET 을 잠시 넣고 urlopen 을 가짜로 바꿔 fetch_day 를 부른다. 부른 요청 목록을 돌려준다."""
+    calls, env = [], {"EKAPE_RELAY_URL": "https://relay.example/", "EKAPE_RELAY_SECRET": "s3"} if relay else {}
+    saved = {k: os.environ.pop(k, None) for k in ("EKAPE_RELAY_URL", "EKAPE_RELAY_SECRET")}
+    os.environ.update(env)
+    orig = fp.urllib.request.urlopen
+    fp.urllib.request.urlopen = lambda req, timeout=None: (calls.append(req), urlopen(req))[1]
+    try:
+        try:
+            fp.fetch_day("KEY", "20261209", "0513", "025003")
+        except Exception as e:
+            calls.append(e)
+    finally:
+        fp.urllib.request.urlopen = orig
+        for k, v in saved.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+    return calls
+
+
+def _url(req):
+    return req.full_url if hasattr(req, "full_url") else req
+
+
+def test_relay_used_when_configured():
+    calls = _with_relay(lambda req: (_ for _ in ()).throw(ApiError("stop")))
+    req = calls[0]
+    assert _url(req).startswith("https://relay.example/openapi-data/service/user/grade/auct/cattlePriceDetail?")
+    assert req.get_header("X-relay-secret") == "s3"
+    assert len([c for c in calls if not isinstance(c, Exception)]) == 1
+
+
+def test_relay_504_is_network_failure_without_direct_retry():
+    def boom(req):
+        raise urllib.error.HTTPError(_url(req), 504, "gw", {}, None)
+    calls = _with_relay(boom)
+    reqs = [c for c in calls if not isinstance(c, Exception)]
+    assert len(reqs) == 1 and isinstance(calls[-1], TimeoutError)
+
+
+def test_relay_broken_falls_back_to_direct():
+    def f(req):
+        if _url(req).startswith("https://relay.example"):
+            raise urllib.error.HTTPError(_url(req), 403, "forbidden", {}, None)
+        raise ApiError("direct-called")
+    calls = _with_relay(f)
+    reqs = [_url(c) for c in calls if not isinstance(c, Exception)]
+    assert reqs[0].startswith("https://relay.example") and reqs[1].startswith(fp.API_URL)
+    assert str(calls[-1]) == "direct-called"
+
+
+def test_no_relay_calls_direct():
+    calls = _with_relay(lambda req: (_ for _ in ()).throw(ApiError("stop")), relay=False)
+    assert _url(calls[0]).startswith(fp.API_URL)
+
+
 if __name__ == "__main__":
     import logging
     logging.disable(logging.CRITICAL)  # 테스트 출력에는 수집 로그를 섞지 않는다
