@@ -111,13 +111,39 @@ def parse_response(raw, ymd, sex_cd):
     return {"status": "ok", "grades": grades, "total": total}
 
 
+EKAPE_HOST = "http://data.ekape.or.kr"
+
+
+def _get(url, timeout=20):
+    """축평원 주소를 받아 응답 바이트를 돌려준다.
+    EKAPE_RELAY_URL·EKAPE_RELAY_SECRET 이 둘 다 있으면 Cloudflare Worker 중계(한우 스마트 컨설팅 deploy/ekape-relay)를 거친다.
+    2026-12 부터 GitHub·집 미니PC IP 에서 data.ekape.or.kr 시세 요청이 시간 초과로 막혀 이 길을 쓴다.
+    - 중계가 504(축평원 무응답)면 축평원이 안 되는 것이라 시간 초과로 본다(직접 다시 묻지 않음).
+    - 중계 자체 고장(403·연결 실패 등)이면 직접 부른다. 키가 든 주소는 로그에 남기지 않는다."""
+    relay = os.environ.get("EKAPE_RELAY_URL", "").strip().rstrip("/")
+    secret = os.environ.get("EKAPE_RELAY_SECRET", "").strip()
+    if relay and secret and url.startswith(EKAPE_HOST):
+        req = urllib.request.Request(relay + url[len(EKAPE_HOST):],
+                                     headers={"X-Relay-Secret": secret, "User-Agent": "hanwoo-portal"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 504:
+                raise TimeoutError("축평원 응답 없음 (중계)") from None
+            log.warning("축평원 중계 오류 HTTP %s → 직접 조회", e.code)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            log.warning("축평원 중계 연결 실패 (%s) → 직접 조회", type(e).__name__)
+    with urllib.request.urlopen(url, timeout=timeout) as r:
+        return r.read()
+
+
 def fetch_day(key, ymd, market_cd, sex_cd):
     q = urllib.parse.urlencode({
         "serviceKey": key, "abattCode": market_cd, "startYmd": ymd, "endYmd": ymd,
         "breedCd": BREED[0], "sexCd": sex_cd, "defectIncludeYn": "Y",
     })
-    with urllib.request.urlopen(f"{API_URL}?{q}", timeout=20) as r:
-        return parse_response(r.read(), ymd, sex_cd)
+    return parse_response(_get(f"{API_URL}?{q}"), ymd, sex_cd)
 
 
 def fetch_day_dummy(ymd, market_cd, sex_cd):
