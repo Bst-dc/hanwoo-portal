@@ -1,14 +1,9 @@
 name: 한우 7일 시세 갱신
 
 on:
-  schedule:
-    # 전날 시세가 10시경 올라온다. GitHub 예약 실행은 정각·30분에 몰려 수 시간 밀리므로
-    # 오전~낮에 분을 어긋나게 여러 번 걸어 둔다. 변경이 없으면 커밋하지 않아 부작용이 없다.
-    - cron: "13 23 * * *"  # 08:13 KST (UTC 전날 23:13)
-    - cron: "12 0 * * *"   # 09:12 KST
-    - cron: "17 1 * * *"   # 10:17 KST
-    - cron: "7 2 * * *"    # 11:07 KST
-    - cron: "23 3 * * *"   # 12:23 KST
+  # 2026-12-10 부터 예약 수집은 집 미니PC 가 한다 (tools/run_portal_prices.sh, crontab 10:20·11:20·13:20·17:20).
+  # GitHub 예약 실행은 몇 시간씩 밀리고 축평원이 GitHub IP 를 막아 뺐다. 미니PC 가 꺼졌을 때만 아래 단추로 수동 실행한다
+  # (그때는 저장소 비밀 EKAPE_RELAY_URL·EKAPE_RELAY_SECRET 이 있어야 축평원에 닿는다).
   workflow_dispatch:        # Actions 탭에서 수동 실행
 
 permissions:
