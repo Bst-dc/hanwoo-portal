@@ -6,5 +6,5 @@ export const APPS = [
   { key: 'market', tint: 'green', mark: '시', title: '한우 시세전망', desc: '경락가 추이와 1~24개월 예측', href: 'market/', go: '보기 →', color: '#1E8449', text: '#1A7340' },
   { key: 'map', tint: 'purple', mark: '현', title: '한우 사육 및 질병 발생 현황', desc: '지역별 사육 두수와 가축질병 발생 지역', href: 'https://map.bst84.win/', go: '보기 →', color: '#6B46C1', text: '#5B3AA8' },
   { key: 'kpn', tint: 'teal', mark: 'K', title: '개량(KPN)', desc: '수정이력 조회·송아지 부 추정과 정액 EPD 검색', href: 'https://kpn.bst84.win/', go: '들어가기 →', color: '#0F766E', text: '#0B5F58' },
-  { key: 'chatbot', tint: 'orange', mark: '챗', title: '한우챗봇', desc: '내 문서 기반 질의응답 (집 서버, Tailscale 필요)', href: 'http://100.74.177.88:18005/', go: '들어가기 →', color: '#D9730D', text: '#A8570A' },
+  { key: 'chatbot', tint: 'orange', mark: '챗', title: '한우챗봇', desc: '사양관리·질병 문서 기반 질의응답 (비밀번호 필요)', href: 'https://chatbot.bst84.win/', go: '들어가기 →', color: '#D9730D', text: '#A8570A' },
 ];
