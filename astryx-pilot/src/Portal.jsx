@@ -4,6 +4,7 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { APPS } from './apps.js';
 import { Market7d } from './Market7d.jsx';
+import { AppIcon, SceneLand } from './AppIcons.jsx';
 
 const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
 
@@ -14,13 +15,22 @@ function AppCard({ app }) {
   const vars = { '--app': app.color, '--app-text': app.text, '--app-on': app.on || '#fff' };
   const common = { label: `${app.title} 열기`, href: app.href, target: '_blank' };
   if (STYLE === 'a') {
+    /* 12-15 풍경 그림 카드(샘플 2): 위 = 앱 색 하늘·흰 언덕·해 + 앱 그림, 아래 = 흰 본문(분류·제목·설명·이동) */
+    const scene = { ...vars, '--soft': app.soft };
     return (
-      <ClickableCard {...common} variant={app.tint} elevation="low" padding={5}>
-        <div className="ca" style={vars}>
-          <span className="ca-mark" aria-hidden="true">{app.mark}</span>
-          <Heading level={2} size="lg">{app.title}</Heading>
-          <Text as="p" color="secondary">{app.desc}</Text>
-          <span className="go">{app.go}</span>
+      <ClickableCard {...common} elevation="none" padding={0}>
+        <div className="ca" style={scene}>
+          <div className="ca-scene">
+            <span className="ca-sun" aria-hidden="true" />
+            <SceneLand />
+            <AppIcon name={app.key} className="ca-art" />
+          </div>
+          <div className="ca-body">
+            <span className="ca-tag">{app.tag}</span>
+            <Heading level={2} size="lg">{app.title}</Heading>
+            <Text as="p" color="secondary">{app.desc}</Text>
+            <span className="go">{app.go}</span>
+          </div>
         </div>
       </ClickableCard>
     );
@@ -57,7 +67,7 @@ export function Portal() {
       <header className="bar">
         <span className="brand"><span className="mark" aria-hidden="true">한</span>한우 업무 포털</span>
         <nav aria-label="시스템 바로가기">
-          {APPS.map((a) => <a key={a.key} href={a.href} target="_blank" rel="noopener noreferrer">{a.title.length > 12 ? '출하분석' : a.title}</a>)}
+          {APPS.map((a) => <a key={a.key} href={a.href} target="_blank" rel="noopener noreferrer">{a.short}</a>)}
         </nav>
       </header>
       <main className="wrap">

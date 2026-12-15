@@ -49,10 +49,22 @@
 .h7d-mini svg { display: block; width: 100%; height: auto; }
 .h7d-mini .ax { fill: #6b7370; font-size: 11px; }
 
-/* 카드 모양 a: 색 면 카드 */
-.ca { display: grid; gap: 10px; min-height: 168px; grid-template-rows: auto auto 1fr auto; }
-.ca-mark { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--app); color: var(--app-on); font-size: 18px; font-weight: 600; }
-.ca .go { justify-self: end; }
+/* 카드 모양 a: 12-15 풍경 그림 카드 (샘플 2) — 위 120px 장면(앱 색 하늘 그라데이션·흰 언덕 두 겹·흰 해·앱 그림 76px), 아래 흰 본문.
+   카드 바깥은 흰 바탕·1px #E1E6EE·모서리 16px, 올리면 살짝 떠오름 */
+.ca { display: flex; flex-direction: column; height: 100%; min-height: 262px; background: #fff; border: 1px solid #E1E6EE; border-radius: 16px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+a:hover > .ca, a:focus-visible > .ca, .ca:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(16, 24, 40, .28); }
+.ca-scene { position: relative; height: 120px; flex: none; background: linear-gradient(180deg, color-mix(in srgb, var(--soft) 55%, #fff), var(--soft)); }
+.ca-land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 60px; display: block; }
+.ca-sun { position: absolute; right: 22px; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: #fff; opacity: .85; }
+.ca-art { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 76px; height: 76px; color: var(--app-text); --fill: #fff; filter: drop-shadow(0 4px 6px rgba(16, 24, 40, .12)); }
+.ca-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 14px 18px 18px; }
+.ca-tag { font-size: 11.5px; font-weight: 600; color: var(--app-text); }
+.ca .go { align-self: flex-end; margin-top: auto; padding-top: 8px; }
+/* Astryx 카드 자체 테두리(1px·12px)가 .ca 테두리와 두 겹으로 보여 바깥 것을 지운다 */
+.cards-a .astryx-card:has(> .ca) { border: 0; border-radius: 16px; background: transparent; box-shadow: none; }
+.cards-a .astryx-card:has(> .ca)::after, .cards-a .astryx-card:has(> .ca)::before { display: none; }   /* Astryx 의 올림 회색 덮개 대신 .ca 의 떠오름만 */
+.cards-a .astryx-card:has(> a:focus-visible) > .ca { outline: 2px solid var(--app); outline-offset: 2px; }   /* 덮개를 지워 사라진 키보드 초점 표시를 대신 */
+@media (prefers-reduced-motion: reduce) { .ca { transition: none; } }
 /* 카드 모양 b: 흰 카드 + 큰 원형 표시 */
 .cb { display: grid; gap: 10px; justify-items: start; min-height: 190px; grid-template-rows: auto auto 1fr auto; }
 .cb-mark { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--app); color: var(--app-on); font-size: 22px; font-weight: 600; box-shadow: 0 0 0 6px color-mix(in srgb, var(--app) 18%, transparent); margin-bottom: 4px; }
