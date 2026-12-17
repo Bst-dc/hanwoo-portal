@@ -111,3 +111,50 @@ a:hover > .ca, a:focus-visible > .ca, .ca:hover { transform: translateY(-2px); b
 /* 한글은 글자 중간이 아니라 띄어쓰기에서만 줄바꿈 (예: "이상 농가 분석"이 갈라지지 않게) */
 .ca, .cb, .cc, .bar nav { word-break: keep-all; }
 .ca h2, .cb h2, .cc h2 { text-wrap: balance; }
+
+/* ───── 경락가 구역 (12-17 새 디자인: 샘플 1 풍경 띠 + 최근 열 강조·직전 경매일 대비 ▲▼) ─────
+   위 카드(.ca)와 같은 흰 바탕·1px #E1E6EE·모서리 16px, 색은 시세전망 카드의 초록 */
+.mk { --g: #1E8449; --g-text: #1A7340; --g-soft: #C2E2C0; --line: #E1E6EE; --ink: #161A19; --dim: #6B7370;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--ink); word-break: keep-all; }
+.mk-body { display: grid; gap: 16px; padding: 20px 24px 22px; }
+.mk-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px 16px; }
+.mk-titles { display: grid; gap: 4px; }
+.mk-tag { font-size: 11.5px; font-weight: 600; color: var(--g-text); }
+.mk-title { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.mk-src { font-size: 12px; color: var(--dim); }
+.mk-controls { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.mk-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.mk-seg button { font: inherit; font-size: 14px; padding: 5px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.mk-seg button:hover { background: #F2F5F3; }
+.mk-seg button.on { background: var(--g); color: #fff; font-weight: 600; }
+.mk-seg button:focus-visible, .mk-more:focus-visible { outline: 2px solid var(--g); outline-offset: 2px; }
+.mk-stale { margin: 0; padding: 10px 14px; border-radius: 10px; background: #FFF6DD; color: #8A6300; font-size: 13px; }
+
+.mk-table-wrap { overflow-x: auto; }
+.mk-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.mk-table th, .mk-table td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid #F0F2F5; }
+.mk-table thead th { font-size: 12.5px; font-weight: 600; color: var(--dim); border-bottom: 1px solid var(--line); }
+.mk-table th:first-child { text-align: left; padding-left: 4px; }
+.mk-table tbody th { font-weight: 700; }
+.mk-table tr.grp > * { border-top: 2px solid #DCE2E8; }   /* 1++ / 1+ / 1 / 2 / 3 묶음 경계 */
+.mk-table tbody tr:hover > * { background: #F7FAF8; }
+.mk-table .cnt { margin-left: 4px; font-size: 11.5px; color: var(--dim); }
+.mk-table .c-closed, .mk-table .c-none, .mk-table .c-missing, .mk-table .few { color: #A3AAA7; }
+.mk-table .c-error { color: #B4321F; font-weight: 600; }
+.mk-table .hl { background: #F1F8F0; }
+.mk-table thead .hl { color: var(--g-text); }
+.mk-chg { margin-left: 6px; font-size: 11.5px; font-weight: 600; }
+.mk-chg.up { color: #C8372D; } .mk-chg.down { color: #1F5FAE; } .mk-chg.flat { color: var(--dim); }
+.mk-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.mk-meta { margin: 0; font-size: 12px; line-height: 1.7; color: var(--dim); }
+.mk-more { font: inherit; font-size: 14px; font-weight: 600; color: var(--g-text); background: none; border: 0; padding: 4px 0; cursor: pointer; justify-self: end; }
+.mk-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mk .h7d-chart-box { background: #F7FAF8; border-radius: 12px; padding: 16px; }
+.mk .h7d-mini { background: #fff; }
+
+/* 카드와 같은 풍경 띠 */
+.mk-scene { position: relative; height: 96px; background: linear-gradient(180deg, color-mix(in srgb, var(--g-soft) 55%, #fff), var(--g-soft)); }
+.mk-art { position: absolute; left: 28px; bottom: 10px; width: 64px; height: 64px; color: var(--g-text); --fill: #fff; filter: drop-shadow(0 4px 6px rgba(16, 24, 40, .12)); }
+/* 추이 그래프(최소 600px)만 가로로 넘기고, 아래 '자세히 보기' 칸은 카드 폭에 맞춘다 */
+.mk .h7d-chart-box { grid-template-columns: minmax(0, 1fr); }
+.mk-scroll { overflow-x: auto; }

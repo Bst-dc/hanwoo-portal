@@ -1,14 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Banner } from '@astryxdesign/core/Banner';
-import { Card } from '@astryxdesign/core/Card';
-import { Button } from '@astryxdesign/core/Button';
-import { Heading } from '@astryxdesign/core/Heading';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
-import { Table } from '@astryxdesign/core/Table';
-import { Text } from '@astryxdesign/core/Text';
+import { MarketCard } from './MarketCard.jsx';
 import { pickDates, cell, indexFetches, trend, trendRows, dateLabel, FEW_HEAD, fmt } from './legacy7d.js';
 
-const STYLE = import.meta.env.VITE_CARD || 'a';
 const DATA_URL = import.meta.env.VITE_DATA_URL || '../../data/hanwoo_7d.json';
 
 /* 시작 → 현재: 줄마다 속 빈 동그라미(시작) → 꽉 찬 동그라미(최근) + 변동률 */
@@ -116,81 +109,26 @@ export function Market7d() {
     return { pick, rows, tr: showTrend ? trend(data, now, sel) : null };
   }, [data, sel, now, showTrend]);
 
-  const columns = useMemo(() => {
-    if (!view) return [];
-    return [
-      { key: 'grade', header: '등급', renderCell: (row) => <b>{row.grade}</b> },
-      ...view.pick.dates.map((d) => ({
-        key: d,
-        header: dateLabel(d),
-        align: 'end',
-        renderCell: (row) => {
-          const c = row.cells[d];
-          const few = c.kind === 'ok' && c.cnt <= FEW_HEAD ? ' few' : '';
-          return (
-            <span className={`h7d-cell c-${c.kind}${few}`}>
-              {c.text}{c.kind === 'ok' && typeof c.cnt === 'number' && <span className="cnt"> ({c.cnt})</span>}
-            </span>
-          );
-        },
-      })),
-    ];
-  }, [view]);
-
   const staleMsg = view && view.pick.stale
     ? `${dateLabel(view.pick.end)} 시세가 아직 없습니다(갱신 대기 또는 공휴일). 표는 그 전 경매일까지입니다.` : '';
   const gen = data ? String(data.generatedAt || '').replace('T', ' ').slice(0, 16) : '';
 
-  return (
-    <Card elevation={STYLE === 'a' ? 'none' : 'med'} padding={STYLE === 'a' ? 0 : 5} xstyle={undefined}>
-    <section className="market market-card" aria-labelledby="h7d-title">
-      <div className="market-header">
-        <Heading level={2} size="lg" id="h7d-title">한우 등급별 경락가</Heading>
-        <Text size="xsm" color="secondary">축산물품질평가원 제공</Text>
-      </div>
-
-      {error && <p className="h7d-msg">시세를 불러오지 못했습니다. ({error})</p>}
-      {!data && !error && <p className="h7d-msg">시세를 불러오는 중입니다…</p>}
-
-      {data && sel && view && (
-        <>
-          <div className="h7d-controls">
-            <SegmentedControl label="도매시장" value={sel.market} onChange={(v) => setSel({ ...sel, market: v })}>
-              {data.markets.map((m) => <SegmentedControlItem key={m.code} value={m.code} label={m.name} />)}
-            </SegmentedControl>
-            <SegmentedControl label="성별" value={sel.sex} onChange={(v) => setSel({ ...sel, sex: v })}>
-              {data.sexes.map((s) => <SegmentedControlItem key={s.code} value={s.code} label={s.name} />)}
-            </SegmentedControl>
-          </div>
-
-          {staleMsg && <Banner status="warning" title={staleMsg} />}
-
-          <div className="table-wrap">
-            <Table data={view.rows} columns={columns} idKey="grade" density="compact" hasHover />
-          </div>
-          <p className="h7d-meta">
-            {data.dummy ? '[개발용 가짜 데이터] ' : ''}
-            단위 원/kg(결함포함 평균 경락가) · 괄호는 두수 · 흐린 숫자는 {FEW_HEAD}두 이하 거래 · – 거래 없음 · 수집 {gen}
-          </p>
-
-          <div className="trend">
-            <Button label={showTrend ? '한 달 추이 닫기 ▴' : '한 달 추이 보기 ▾'} onClick={() => setShowTrend(!showTrend)} aria-expanded={showTrend} />
-            {showTrend && view.tr && (
-              <div className="h7d-chart-box">
-                <Dumbbell tr={view.tr} />
-                {view.tr.dates.length >= 2 && (
-                  <p className="h7d-meta">
-                    {dateLabel(view.tr.dates[0])} ~ {dateLabel(view.tr.dates[view.tr.dates.length - 1])} 경매일 {view.tr.dates.length}일 · 속 빈 동그라미 = 기간 시작, 꽉 찬 동그라미 = 최근 · 등급은 A·B·C 두수 가중평균, 전체는 등외제외 평균(원/kg).
-                  </p>
-                )}
-                <Button label={showDetail ? '자세히 보기 닫기 ▴' : '자세히 보기 ▾'} onClick={() => setShowDetail(!showDetail)} aria-expanded={showDetail} />
-                {showDetail && <div className="h7d-detail"><Minis tr={view.tr} /></div>}
-              </div>
-            )}
-          </div>
-        </>
+  if (error) return <p className="h7d-msg">시세를 불러오지 못했습니다. ({error})</p>;
+  if (!data || !sel || !view) return <p className="h7d-msg">시세를 불러오는 중입니다…</p>;
+  const trendNode = showTrend && view.tr && (
+    <div className="h7d-chart-box">
+      <div className="mk-scroll"><Dumbbell tr={view.tr} /></div>
+      {view.tr.dates.length >= 2 && (
+        <p className="h7d-meta">
+          {dateLabel(view.tr.dates[0])} ~ {dateLabel(view.tr.dates[view.tr.dates.length - 1])} 경매일 {view.tr.dates.length}일 · 속 빈 동그라미 = 기간 시작, 꽉 찬 동그라미 = 최근 · 등급은 A·B·C 두수 가중평균, 전체는 등외제외 평균(원/kg).
+        </p>
       )}
-    </section>
-    </Card>
+      <button type="button" className="mk-more" aria-expanded={showDetail} onClick={() => setShowDetail(!showDetail)}>
+        {showDetail ? '자세히 보기 닫기 ↑' : '등급별 자세히 보기 ↓'}
+      </button>
+      {showDetail && <div className="h7d-detail"><Minis tr={view.tr} /></div>}
+    </div>
   );
+  return <MarketCard data={data} sel={sel} setSel={setSel} view={view} gen={gen} staleMsg={staleMsg}
+    trendNode={trendNode} showTrend={showTrend} setShowTrend={setShowTrend} />;
 }
