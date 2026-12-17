@@ -38,7 +38,14 @@ function PriceTable({ view, highlight, showChange }) {
         <thead>
           <tr>
             <th scope="col">등급</th>
-            {view.pick.dates.map((d) => <th key={d} scope="col" className={highlight && d === last ? 'hl' : ''}>{dateLabel(d)}</th>)}
+            {view.pick.dates.map((d) => (
+              <th key={d} scope="col" className={highlight && d === last ? 'hl' : ''}>
+                {dateLabel(d)}
+                {view.prov && view.prov.includes(d) && (
+                  <span className={`mk-badge${view.live && d === view.liveDay ? ' live' : ''}`}>{view.live && d === view.liveDay ? '경매 중' : '잠정'}</span>
+                )}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -65,7 +72,7 @@ function PriceTable({ view, highlight, showChange }) {
   );
 }
 
-export function MarketCard({ data, sel, setSel, view, gen, staleMsg, trendNode, showTrend, setShowTrend }) {
+export function MarketCard({ data, sel, setSel, view, gen, todayGen, staleMsg, trendNode, showTrend, setShowTrend }) {
   return (
     <section className="mk" aria-labelledby="h7d-title">
       <div className="mk-scene" aria-hidden="true">
@@ -79,7 +86,7 @@ export function MarketCard({ data, sel, setSel, view, gen, staleMsg, trendNode, 
             <span className="mk-tag">시세</span>
             <h2 className="mk-title" id="h7d-title">한우 등급별 경락가</h2>
           </div>
-          <span className="mk-src">축산물품질평가원 · 수집 {gen}</span>
+          <span className="mk-src">축산물품질평가원 · 확정 {gen}{todayGen ? ` · 잠정 ${todayGen}` : ''}</span>
         </div>
         <div className="mk-controls">
           <Seg label="도매시장" items={data.markets} value={sel.market} onChange={(v) => setSel({ ...sel, market: v })} />
@@ -90,7 +97,7 @@ export function MarketCard({ data, sel, setSel, view, gen, staleMsg, trendNode, 
         <div className="mk-foot">
           <p className="mk-meta">
             {data.dummy ? '[개발용 가짜 데이터] ' : ''}
-            단위 원/kg(결함포함 평균 경락가) · 괄호는 두수 · 흐린 숫자는 {FEW_HEAD}두 이하 거래 · – 거래 없음 · ▲▼ 직전 경매일 대비
+            단위 원/kg(결함포함 평균 경락가) · 괄호는 두수 · 흐린 숫자는 {FEW_HEAD}두 이하 거래 · – 거래 없음 · ▲▼ 직전 경매일 대비{view.prov.length ? ' · 잠정 = 다봄 실시간 경락(다음 날 오전 확정값으로 바뀜)' : ''}
           </p>
           <button type="button" className="mk-more" aria-expanded={showTrend} onClick={() => setShowTrend(!showTrend)}>
             {showTrend ? '한 달 추이 닫기 ↑' : '한 달 추이 보기 ↓'}

@@ -158,3 +158,6 @@ a:hover > .ca, a:focus-visible > .ca, .ca:hover { transform: translateY(-2px); b
 /* 추이 그래프(최소 600px)만 가로로 넘기고, 아래 '자세히 보기' 칸은 카드 폭에 맞춘다 */
 .mk .h7d-chart-box { grid-template-columns: minmax(0, 1fr); }
 .mk-scroll { overflow-x: auto; }
+/* 잠정(다봄 실시간) 열 표시 */
+.mk-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #FFF3D6; color: #8A6300; vertical-align: 1px; }
+.mk-badge.live { background: #FDE2DF; color: #B4321F; }
