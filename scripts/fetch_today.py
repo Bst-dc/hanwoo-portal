@@ -160,6 +160,9 @@ def main(argv=None):
         log.exception("당일 시세 실패 — 기존 파일 유지")
         return 1
     print(summary(doc))
+    if prev and prev.get("fetches") == doc["fetches"] and prev.get("live") == doc["live"]:
+        log.info("값·진행 상태 변화 없음 → 저장 안 함(불필요한 커밋 방지)")
+        return 0
     if not a.dry_run:
         tmp = OUT.with_suffix(".tmp")
         tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
