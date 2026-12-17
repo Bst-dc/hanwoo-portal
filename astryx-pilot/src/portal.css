@@ -196,3 +196,13 @@ a:hover > .ca, a:focus-visible > .ca, .ca:hover { transform: translateY(-2px); b
 .tg-mini { background: #fff; border: 1px solid #E1E6EE; border-radius: 12px; padding: 10px 12px 4px; }
 .tg-mini-h { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
 .tg-mini-h .tg-dim { font-weight: 400; font-size: 11.5px; }
+
+/* 12-17 카드 배치: 위 4개 · 아래 3개 + 빈칸 1개(앱 추가 자리). 1100px 이상은 4열, 그보다 좁으면 기존 1~2열 */
+.card-slot { display: grid; }
+.card-slot > * { height: 100%; }
+@media (min-width: 1100px) {
+  .cards.cards-a, .cards.cards-b { grid-template-columns: repeat(12, 1fr); }
+  .card-slot.row-top { grid-column: span 3; }
+  .card-slot.row-bottom { grid-column: span 3; }
+  .card-slot.row-bottom:first-of-type, .row-top + .row-bottom { grid-column: 1 / span 3; }   /* 아래 줄은 항상 새 줄 왼쪽부터 */
+}

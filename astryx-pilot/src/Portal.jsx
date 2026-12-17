@@ -10,6 +10,10 @@ const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '
 
 const STYLE = import.meta.env.VITE_CARD || 'a';
 
+/* 12-17 카드 배치: 위 4개(업무 앱) · 아래 3개(정보) + 오른쪽 끝 빈칸(앱이 하나 더 생길 자리, 사용자 요청).
+   새 앱은 아래 줄 배열 끝에 key 를 넣으면 빈칸에 들어간다. 위 메뉴 순서는 APPS 그대로. */
+const CARD_ROWS = [['farm', 'consult', 'kpn', 'analysis'], ['market', 'map', 'chatbot']];
+
 /* 카드 모양 3가지(VITE_CARD): a 색 면 카드 · b 흰 카드+큰 표시 · c 가로 목록 행 */
 function AppCard({ app }) {
   const vars = { '--app': app.color, '--app-text': app.text, '--app-on': app.on || '#fff' };
@@ -79,7 +83,10 @@ export function Portal() {
           <Text color="secondary">{today}</Text>
         </div>
         <nav className={`cards cards-${STYLE}`} aria-label="시스템 선택">
-          {APPS.map((a) => <AppCard key={a.key} app={a} />)}
+          {CARD_ROWS.map((row, ri) => row.map((k) => {
+            const a = APPS.find((x) => x.key === k);
+            return a && <div key={k} className={`card-slot row-${ri === 0 ? 'top' : 'bottom'}`}><AppCard app={a} /></div>;
+          }))}
         </nav>
         <Market7d />
       </main>
