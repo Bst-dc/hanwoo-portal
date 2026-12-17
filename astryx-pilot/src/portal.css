@@ -131,17 +131,21 @@ a:hover > .ca, a:focus-visible > .ca, .ca:hover { transform: translateY(-2px); b
 .mk-stale { margin: 0; padding: 10px 14px; border-radius: 10px; background: #FFF6DD; color: #8A6300; font-size: 13px; }
 
 .mk-table-wrap { overflow-x: auto; }
-.mk-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.mk-table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: 14px; }
 .mk-table th, .mk-table td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid #F0F2F5; }
 .mk-table thead th { font-size: 12.5px; font-weight: 600; color: var(--dim); border-bottom: 1px solid var(--line); }
 .mk-table th:first-child { text-align: left; padding-left: 4px; }
 .mk-table tbody th { font-weight: 700; }
-.mk-table tr.grp > * { border-top: 2px solid #DCE2E8; }   /* 1++ / 1+ / 1 / 2 / 3 묶음 경계 */
+.mk-table tr.grp > * { border-top: 1px solid #DCE2E8; }   /* 1++ / 1+ / 1 / 2 / 3 묶음 경계 (separate 라 윗줄 선과 겹쳐 2px 로 보임) */
 .mk-table tbody tr:hover > * { background: #F7FAF8; }
 .mk-table .cnt { margin-left: 4px; font-size: 11.5px; color: var(--dim); }
 .mk-table .c-closed, .mk-table .c-none, .mk-table .c-missing, .mk-table .few { color: #A3AAA7; }
 .mk-table .c-error { color: #B4321F; font-weight: 600; }
 .mk-table .hl { background: #F1F8F0; }
+/* 최근 경매일 열: 위아래 모서리를 둥글게(12-17). 둥근 모서리는 separate 표에서만 먹는다 */
+.mk-table thead .hl { border-radius: 12px 12px 0 0; }
+.mk-table tbody tr:last-child > * { border-bottom: 0; }
+.mk-table tbody tr:last-child .hl { border-radius: 0 0 12px 12px; }
 .mk-table thead .hl { color: var(--g-text); }
 .mk-chg { margin-left: 6px; font-size: 11.5px; font-weight: 600; }
 .mk-chg.up { color: #C8372D; } .mk-chg.down { color: #1F5FAE; } .mk-chg.flat { color: var(--dim); }
