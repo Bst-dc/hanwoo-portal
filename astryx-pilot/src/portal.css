@@ -93,10 +93,12 @@ a:hover > .ca, a:focus-visible > .ca, .ca:hover { transform: translateY(-2px); b
 
 /* ───── 전체 디자인을 카드(A: 색 면 카드)와 맞춘 통일판 ───── */
 .ui-a { min-height: 100vh; background: var(--color-background-card); }
-.ui-a .bar { background: var(--color-background-card); border-bottom: 1px solid var(--color-border); padding: 14px 24px; }
-.ui-a .mark { background: #2A78D6; color: #fff; border-radius: 12px; width: 32px; height: 32px; }
-.ui-a .bar nav a { padding: 6px 10px; border-radius: 10px; }
-.ui-a .bar nav a:hover { background: var(--color-background-muted); text-decoration: none; }
+.ui-a .bar { background: var(--color-background-card); border-bottom: 1px solid #E1E6EE; height: 52px; padding: 0 16px; flex-wrap: nowrap; }
+.ui-a .mark { background: #2A78D6; color: #fff; border-radius: 10px; width: 32px; height: 32px; }
+.ui-a .bar nav { gap: 4px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ui-a .bar nav::-webkit-scrollbar { display: none; }
+.ui-a .bar nav a { display: inline-flex; align-items: center; flex: none; height: 34px; padding: 0 12px; border-radius: 999px; color: #4B5563; font-weight: 500; }
+.ui-a .bar nav a:hover { background: #EEF2F7; color: #1d2433; text-decoration: none; }
 .ui-a .wrap { gap: 28px; padding-top: 36px; }
 .ui-a .intro { align-items: flex-end; }
 .ui-a .intro-text { display: grid; gap: 4px; }
