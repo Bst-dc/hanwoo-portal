@@ -1,15 +1,16 @@
 {
  "source": "축산물품질평가원 다봄 실시간 경락(ekapepia.com, 잠정·등외 제외 세부등급)",
- "generatedAt": "2026-12-18T14:00:03+09:00",
- "today": "20261218",
+ "generatedAt": "2026-12-21T12:00:04+09:00",
+ "today": "20261221",
  "live": {
-  "0513": false,
-  "0905": false,
+  "0513": true,
+  "0905": true,
   "0202": false
  },
  "dates": [
   "20261217",
-  "20261218"
+  "20261218",
+  "20261221"
  ],
  "fetches": [
   {
@@ -667,6 +668,103 @@
     "cnt": 75
    },
    "slaughter": "20261217"
+  },
+  {
+   "date": "20261221",
+   "market": "0513",
+   "sex": "025003",
+   "status": "pending",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261221",
+   "market": "0513",
+   "sex": "025001",
+   "status": "pending",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261221",
+   "market": "0905",
+   "sex": "025003",
+   "status": "ok",
+   "grades": {
+    "1++A": {
+     "amt": 23362,
+     "cnt": 1
+    },
+    "1++B": null,
+    "1++C": null,
+    "1+A": {
+     "amt": 20500,
+     "cnt": 1
+    },
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": null,
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": {
+    "amt": 21956,
+    "cnt": 2
+   },
+   "slaughter": "20261218"
+  },
+  {
+   "date": "20261221",
+   "market": "0905",
+   "sex": "025001",
+   "status": "ok",
+   "grades": {
+    "1++A": null,
+    "1++B": null,
+    "1++C": null,
+    "1+A": null,
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": {
+     "amt": 15399,
+     "cnt": 1
+    },
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": {
+    "amt": 15399,
+    "cnt": 1
+   },
+   "slaughter": "20261218"
+  },
+  {
+   "date": "20261221",
+   "market": "0202",
+   "sex": "025003",
+   "status": "closed",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261221",
+   "market": "0202",
+   "sex": "025001",
+   "status": "closed",
+   "grades": null,
+   "total": null
   }
  ]
 }
