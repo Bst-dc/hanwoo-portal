@@ -1,17 +1,18 @@
 {
  "source": "축산물품질평가원 다봄 실시간 경락(ekapepia.com, 잠정·등외 제외 세부등급)",
- "generatedAt": "2026-12-24T13:40:04+09:00",
- "today": "20261224",
+ "generatedAt": "2026-12-25T12:00:03+09:00",
+ "today": "20261225",
  "live": {
-  "0513": false,
-  "0905": false,
+  "0513": true,
+  "0905": true,
   "0202": false
  },
  "dates": [
   "20261221",
   "20261222",
   "20261223",
-  "20261224"
+  "20261224",
+  "20261225"
  ],
  "fetches": [
   {
@@ -1226,6 +1227,54 @@
     "cnt": 616
    },
    "slaughter": "20261223"
+  },
+  {
+   "date": "20261225",
+   "market": "0513",
+   "sex": "025003",
+   "status": "pending",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261225",
+   "market": "0513",
+   "sex": "025001",
+   "status": "pending",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261225",
+   "market": "0905",
+   "sex": "025003",
+   "status": "pending",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261225",
+   "market": "0905",
+   "sex": "025001",
+   "status": "pending",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261225",
+   "market": "0202",
+   "sex": "025003",
+   "status": "pending",
+   "grades": null,
+   "total": null
+  },
+  {
+   "date": "20261225",
+   "market": "0202",
+   "sex": "025001",
+   "status": "pending",
+   "grades": null,
+   "total": null
   }
  ]
 }
