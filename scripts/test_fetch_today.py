@@ -33,6 +33,16 @@ ok(all(f["status"] == "closed" for f in ft.parse(eum, "0513", date(2026, 12, 19)
 # 5) 연말연초: 1월 2일에 도축 12.31 → 전년도
 jan = json.loads(json.dumps(eum)); [x.update(strAuctDate="12.31") for x in jan["cowAuctList"]]
 ok(ft.parse(jan, "0513", date(2027, 1, 1))[0]["slaughter"] == "20261231", "연말 경계")
+# 5-1) 12-28 연휴 뒤: 월요일 경매에 목요일(12-24) 도축분 — 직전 경매일(12-24)을 알면 오늘 것으로 받는다
+hol = json.loads(json.dumps(eum)); [x.update(strAuctDate="12.24") for x in hol["cowAuctList"]]
+ok(ft.parse(hol, "0513", date(2026, 12, 28), date(2026, 12, 24))[0]["status"] == "ok", "연휴 뒤 대체 경매")
+ok(ft.parse(hol, "0513", date(2026, 12, 28))[0]["status"] == "pending", "직전 경매일을 모르면 옛 규칙(금~일 도축만)")
+ok(ft.parse(hol, "0202", date(2026, 12, 28), date(2026, 12, 24))[0]["status"] == "ok", "부경 월요일이라도 오늘 자료가 있으면 받는다")
+ok(ft.parse(eum, "0513", date(2026, 12, 18), date(2026, 12, 17))[0]["status"] == "pending", "목요일 도축(12-16)분은 12-17 경매 것 → 12-18 오늘 아님")
+ok(ft.parse(eum, "0202", date(2026, 12, 21), date(2026, 12, 18))[0]["status"] == "closed", "부경 월요일, 오늘 자료 없으면 휴장")
+ok(ft.prev_auctions(date(2026, 12, 28), {"fetches": [{"date": "20261224", "market": "0513", "status": "ok"},
+   {"date": "20261225", "market": "0513", "status": "closed"}]}) == {"0513": date(2026, 12, 24)}, "직전 경매일 = ok 인 가장 늦은 날")
+
 # 6) 모양이 바뀌면 조용히 넘기지 않음
 for bad in ({}, {"priceList": [], "cowAuctList": eum["cowAuctList"]}):
     try: ft.parse(bad, "0513", date(2026, 12, 17)); ok(False, "오류가 나야 함")
