@@ -1,9 +1,8 @@
 {
  "dummy": false,
  "source": "축산물품질평가원 축산물등급판정정보 auct/cattlePriceDetail (결함포함가격)",
- "generatedAt": "2027-01-01T10:20:03+09:00",
+ "generatedAt": "2027-01-02T10:20:03+09:00",
  "dates": [
-  "20261127",
   "20261128",
   "20261129",
   "20261130",
@@ -37,7 +36,8 @@
   "20261228",
   "20261229",
   "20261230",
-  "20261231"
+  "20261231",
+  "20270101"
  ],
  "markets": [
   {
@@ -81,291 +81,6 @@
   "3C"
  ],
  "fetches": [
-  {
-   "date": "20261127",
-   "market": "0513",
-   "sex": "025003",
-   "status": "ok",
-   "grades": {
-    "1++A": {
-     "amt": 27888,
-     "cnt": 30
-    },
-    "1++B": {
-     "amt": 26504,
-     "cnt": 71
-    },
-    "1++C": {
-     "amt": 24258,
-     "cnt": 27
-    },
-    "1+A": {
-     "amt": 23532,
-     "cnt": 18
-    },
-    "1+B": {
-     "amt": 22790,
-     "cnt": 52
-    },
-    "1+C": {
-     "amt": 21123,
-     "cnt": 16
-    },
-    "1A": {
-     "amt": 21337,
-     "cnt": 20
-    },
-    "1B": {
-     "amt": 21091,
-     "cnt": 25
-    },
-    "1C": {
-     "amt": 19500,
-     "cnt": 8
-    },
-    "2A": {
-     "amt": 19018,
-     "cnt": 7
-    },
-    "2B": {
-     "amt": 18728,
-     "cnt": 6
-    },
-    "2C": {
-     "amt": 17572,
-     "cnt": 2
-    },
-    "3A": {
-     "amt": 14721,
-     "cnt": 4
-    },
-    "3B": {
-     "amt": 15170,
-     "cnt": 1
-    },
-    "3C": null
-   },
-   "total": {
-    "amt": 23745,
-    "cnt": 287
-   }
-  },
-  {
-   "date": "20261127",
-   "market": "0513",
-   "sex": "025001",
-   "status": "ok",
-   "grades": {
-    "1++A": {
-     "amt": 29489,
-     "cnt": 6
-    },
-    "1++B": {
-     "amt": 26017,
-     "cnt": 16
-    },
-    "1++C": {
-     "amt": 23671,
-     "cnt": 7
-    },
-    "1+A": {
-     "amt": 23962,
-     "cnt": 4
-    },
-    "1+B": {
-     "amt": 23083,
-     "cnt": 9
-    },
-    "1+C": {
-     "amt": 20637,
-     "cnt": 7
-    },
-    "1A": {
-     "amt": 22526,
-     "cnt": 8
-    },
-    "1B": {
-     "amt": 20966,
-     "cnt": 23
-    },
-    "1C": {
-     "amt": 19460,
-     "cnt": 6
-    },
-    "2A": {
-     "amt": 18637,
-     "cnt": 9
-    },
-    "2B": {
-     "amt": 18347,
-     "cnt": 24
-    },
-    "2C": {
-     "amt": 15085,
-     "cnt": 2
-    },
-    "3A": {
-     "amt": 15800,
-     "cnt": 11
-    },
-    "3B": {
-     "amt": 15810,
-     "cnt": 11
-    },
-    "3C": {
-     "amt": 14270,
-     "cnt": 6
-    }
-   },
-   "total": {
-    "amt": 20693,
-    "cnt": 149
-   }
-  },
-  {
-   "date": "20261127",
-   "market": "0905",
-   "sex": "025003",
-   "status": "ok",
-   "grades": {
-    "1++A": null,
-    "1++B": null,
-    "1++C": null,
-    "1+A": null,
-    "1+B": null,
-    "1+C": null,
-    "1A": {
-     "amt": 20625,
-     "cnt": 1
-    },
-    "1B": {
-     "amt": 22899,
-     "cnt": 1
-    },
-    "1C": null,
-    "2A": null,
-    "2B": {
-     "amt": 19999,
-     "cnt": 1
-    },
-    "2C": null,
-    "3A": {
-     "amt": 14522,
-     "cnt": 1
-    },
-    "3B": {
-     "amt": 14760,
-     "cnt": 1
-    },
-    "3C": null
-   },
-   "total": {
-    "amt": 19414,
-    "cnt": 5
-   }
-  },
-  {
-   "date": "20261127",
-   "market": "0905",
-   "sex": "025001",
-   "status": "closed",
-   "grades": {
-    "1++A": null,
-    "1++B": null,
-    "1++C": null,
-    "1+A": null,
-    "1+B": null,
-    "1+C": null,
-    "1A": null,
-    "1B": null,
-    "1C": null,
-    "2A": null,
-    "2B": null,
-    "2C": null,
-    "3A": null,
-    "3B": null,
-    "3C": null
-   },
-   "total": null
-  },
-  {
-   "date": "20261127",
-   "market": "0202",
-   "sex": "025003",
-   "status": "ok",
-   "grades": {
-    "1++A": null,
-    "1++B": null,
-    "1++C": null,
-    "1+A": null,
-    "1+B": null,
-    "1+C": null,
-    "1A": null,
-    "1B": null,
-    "1C": null,
-    "2A": null,
-    "2B": null,
-    "2C": null,
-    "3A": null,
-    "3B": {
-     "amt": 14620,
-     "cnt": 1
-    },
-    "3C": null
-   },
-   "total": {
-    "amt": 14620,
-    "cnt": 1
-   }
-  },
-  {
-   "date": "20261127",
-   "market": "0202",
-   "sex": "025001",
-   "status": "ok",
-   "grades": {
-    "1++A": null,
-    "1++B": null,
-    "1++C": null,
-    "1+A": {
-     "amt": 24037,
-     "cnt": 3
-    },
-    "1+B": {
-     "amt": 20747,
-     "cnt": 3
-    },
-    "1+C": null,
-    "1A": {
-     "amt": 22072,
-     "cnt": 3
-    },
-    "1B": {
-     "amt": 22720,
-     "cnt": 1
-    },
-    "1C": null,
-    "2A": {
-     "amt": 18762,
-     "cnt": 4
-    },
-    "2B": {
-     "amt": 17911,
-     "cnt": 2
-    },
-    "2C": null,
-    "3A": null,
-    "3B": {
-     "amt": 14353,
-     "cnt": 8
-    },
-    "3C": null
-   },
-   "total": {
-    "amt": 19328,
-    "cnt": 24
-   }
-  },
   {
    "date": "20261128",
    "market": "0513",
@@ -9314,6 +9029,150 @@
     "amt": 20651,
     "cnt": 367
    }
+  },
+  {
+   "date": "20270101",
+   "market": "0513",
+   "sex": "025003",
+   "status": "pending",
+   "grades": {
+    "1++A": null,
+    "1++B": null,
+    "1++C": null,
+    "1+A": null,
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": null,
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": null
+  },
+  {
+   "date": "20270101",
+   "market": "0513",
+   "sex": "025001",
+   "status": "pending",
+   "grades": {
+    "1++A": null,
+    "1++B": null,
+    "1++C": null,
+    "1+A": null,
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": null,
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": null
+  },
+  {
+   "date": "20270101",
+   "market": "0905",
+   "sex": "025003",
+   "status": "pending",
+   "grades": {
+    "1++A": null,
+    "1++B": null,
+    "1++C": null,
+    "1+A": null,
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": null,
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": null
+  },
+  {
+   "date": "20270101",
+   "market": "0905",
+   "sex": "025001",
+   "status": "pending",
+   "grades": {
+    "1++A": null,
+    "1++B": null,
+    "1++C": null,
+    "1+A": null,
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": null,
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": null
+  },
+  {
+   "date": "20270101",
+   "market": "0202",
+   "sex": "025003",
+   "status": "pending",
+   "grades": {
+    "1++A": null,
+    "1++B": null,
+    "1++C": null,
+    "1+A": null,
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": null,
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": null
+  },
+  {
+   "date": "20270101",
+   "market": "0202",
+   "sex": "025001",
+   "status": "pending",
+   "grades": {
+    "1++A": null,
+    "1++B": null,
+    "1++C": null,
+    "1+A": null,
+    "1+B": null,
+    "1+C": null,
+    "1A": null,
+    "1B": null,
+    "1C": null,
+    "2A": null,
+    "2B": null,
+    "2C": null,
+    "3A": null,
+    "3B": null,
+    "3C": null
+   },
+   "total": null
   }
  ]
 }
